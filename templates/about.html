@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}How it works{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <p class="eyebrow"><span class="eyebrow-icon" aria-hidden="true">+</span> LEARN &amp; UNDERSTAND</p>
+  <h1>About diabetic retinopathy</h1>
+  <p>Learn about the condition, how this educational model works, and what its results can—and cannot—tell you.</p>
+</section>
+
+<div class="prose">
+  <div class="education-callout">
+    <strong>Important health information</strong>
+    <p>This page is educational. The model is not validated for clinical use and cannot diagnose or rule out eye disease.</p>
+  </div>
+  <h2>What is diabetic retinopathy?</h2>
+  <p>High blood sugar over many years can damage the tiny blood vessels in the retina, the
+     light-sensitive layer at the back of the eye. It often causes no symptoms until it is advanced,
+     which is why regular eye screening matters for people with diabetes. A fundus photo is a picture
+     of the retina, and doctors grade it by how much vessel damage they can see.</p>
+
+  <h2>The five stages</h2>
+  <ul class="legend wide">
+    {% for s in stages %}
+    <li><span class="dot s{{ forloop.counter0 }}"></span><div><strong>{{ s.label }}</strong> {{ s.name }}<br>{{ s.summary }}</div></li>
+    {% endfor %}
+  </ul>
+
+  <h2>What happens when you press Analyze</h2>
+  <ol class="steps">
+    <li><strong>Upload.</strong> The browser sends the image to the Django server.</li>
+    <li><strong>Prepare.</strong> The image is converted to RGB, cropped around the centre and resized to 224 &times; 224 pixels. Pixel values are scaled to the range &minus;1 to 1.</li>
+    <li><strong>Predict.</strong> A convolutional neural network (CNN) turns the image into five numbers, one per stage. They add up to 100%.</li>
+    <li><strong>Report.</strong> The highest number is the predicted stage. Its value is the model's confidence. All five values are shown so you can see when the model is torn between two stages.</li>
+    <li><strong>Save.</strong> The result is stored in a SQLite database and appears on the History page.</li>
+  </ol>
+
+  <h2>About the model</h2>
+  <p>The classifier is a pre-trained Keras model (<code>keras_model.h5</code>) in the format exported by
+     Google Teachable Machine, which builds on a MobileNet-style CNN. It takes a 224 &times; 224 colour image
+     and outputs five class probabilities. The training dataset, the training steps and the measured accuracy are in
+     the project report linked in the README.</p>
+
+  <h2>Limits you should know</h2>
+  <ul class="plain">
+    <li>It only rates diabetic retinopathy. It does not detect glaucoma, cataract or other eye diseases.</li>
+    <li>It was trained on one dataset. Photos from other cameras, or with poor lighting or blur, may be rated less reliably.</li>
+    <li>The confidence value shows how strongly the model prefers one stage. It is not a guarantee that the answer is right.</li>
+    <li>A basic check warns you when an image does not look like a retina photo, but it can be fooled.</li>
+    <li>This is a student project. Real screening needs a validated medical system and an eye doctor.</li>
+  </ul>
+</div>
+{% endblock %}

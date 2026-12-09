@@ -1,0 +1,50 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#f4f8f8">
+  <meta name="description" content="An educational diabetic retinopathy screening demonstration. Not a medical diagnosis or substitute for an eye examination.">
+  <title>{% block title %}Retina Screening{% endblock %} | Diabetic Retinopathy</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="utility-bar">
+    <span><span class="status-dot" aria-hidden="true"></span> Educational screening demonstration</span>
+    <span>Always consult a qualified eye-care professional</span>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="{% url 'index' %}" aria-label="Diabetic Eye Health home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M3 16s4.7-8 13-8 13 8 13 8-4.7 8-13 8S3 16 3 16Z" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
+      </span>
+      <span>
+        <strong>Diabetic Eye Health</strong>
+        <small>Retina screening education</small>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>Screening</a>
+      <a href="{% url 'history' %}" {% if request.resolver_match.url_name == 'history' %}aria-current="page"{% endif %}>History</a>
+      <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>Learn</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>For education only</strong>
+        <p>This demonstration is not a medical device, screening service, or diagnosis. It does not replace a comprehensive eye examination.</p>
+      </div>
+      <p class="footer-note">If you have concerns about your vision or diabetes care, contact a qualified eye-care professional.</p>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

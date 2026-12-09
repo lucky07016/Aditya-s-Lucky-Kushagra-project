@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+media/uploads/
+data/aptos2019/aptos2019-blindness-detection.zip
+data/aptos2019/train_images/
+media/test\ case/

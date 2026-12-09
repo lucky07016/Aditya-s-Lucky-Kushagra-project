@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <p class="eyebrow"><span class="eyebrow-icon" aria-hidden="true">+</span> YOUR ACTIVITY</p>
+  <h1>Screening history</h1>
+  <p>The latest {{ predictions|length }} result{{ predictions|length|pluralize }} saved by this app. This history is stored locally and is not a medical record.</p>
+</section>
+
+{% if predictions %}
+<div class="history-list">
+  {% for p in predictions %}
+  <article class="history-item">
+    {% if p.thumb_url %}
+    <img class="history-thumb" src="{{ p.thumb_url }}" alt="Retina photo for scan {{ p.id }}">
+    {% else %}
+    <div class="history-thumb"></div>
+    {% endif %}
+    <div class="history-main">
+      <h2><span class="dot s{{ p.label_index }}"></span>{{ p.label }}
+        <span class="history-conf">{{ p.confidence|floatformat:1 }}% sure</span></h2>
+      <p class="history-meta">
+        {{ p.created_at|date:"j M Y, H:i" }} &middot; {{ p.get_source_display }}
+        {% if not p.looks_like_fundus %}&middot; <span class="warn-text">may not be a retina photo</span>{% endif %}
+      </p>
+      <div class="mini-bars" role="img"
+           aria-label="Probability for each stage">
+        {% for v in p.probabilities %}
+        <span class="mini-bar s{{ forloop.counter0 }}" style="height: {% widthratio v 100 40 %}px"
+              title="{{ v }}%"></span>
+        {% endfor %}
+      </div>
+    </div>
+    <span class="history-chevron" aria-hidden="true">›</span>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <span class="empty-icon" aria-hidden="true">+</span>
+  <h2>No scans yet</h2>
+  <p>Analyze an image on the Screening page and the result will be saved here.</p>
+  <a class="btn primary" href="{% url 'index' %}">Go to screening</a>
+</div>
+{% endif %}
+{% endblock %}

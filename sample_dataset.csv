@@ -1,0 +1,22 @@
+image,true_label,predicted_label,correct,confidence_percent,probability_no_dr_percent,probability_mild_percent,probability_moderate_percent,probability_severe_percent,probability_proliferative_percent
+diab_retina_app/test/0 (1).jpeg,No DR,No DR,True,97.9,97.9,2.1,0.0,0.0,0.0
+diab_retina_app/test/0 (16).jpeg,No DR,No DR,True,100.0,100.0,0.0,0.0,0.0,0.0
+diab_retina_app/test/0 (17).jpeg,No DR,No DR,True,100.0,100.0,0.0,0.0,0.0,0.0
+diab_retina_app/test/0 (28).jpeg,No DR,No DR,True,100.0,100.0,0.0,0.0,0.0,0.0
+diab_retina_app/test/0 (30).jpeg,No DR,No DR,True,100.0,100.0,0.0,0.0,0.0,0.0
+diab_retina_app/test/0 (39).jpeg,No DR,No DR,True,99.3,99.3,0.6,0.0,0.0,0.0
+diab_retina_app/test/0 (4).jpeg,No DR,No DR,True,100.0,100.0,0.0,0.0,0.0,0.0
+diab_retina_app/test/0 (59).jpeg,No DR,No DR,True,96.6,96.6,3.4,0.0,0.0,0.0
+diab_retina_app/test/1 (12).jpeg,Mild,Mild,True,65.0,30.0,65.0,0.0,4.3,0.6
+diab_retina_app/test/1 (1806).jpeg,Mild,No DR,False,63.6,63.6,36.4,0.0,0.0,0.0
+diab_retina_app/test/1 (1808).jpeg,Mild,No DR,False,96.2,96.2,3.8,0.0,0.0,0.0
+diab_retina_app/test/1 (2).jpeg,Mild,Mild,True,61.2,38.6,61.2,0.0,0.0,0.2
+diab_retina_app/test/1 (46).jpeg,Mild,Mild,True,99.7,0.0,99.7,0.0,0.0,0.3
+diab_retina_app/test/2 (106).jpeg,Moderate,Moderate,True,100.0,0.0,0.0,100.0,0.0,0.0
+diab_retina_app/test/2 (25).jpeg,Moderate,Severe,False,94.7,0.0,1.6,3.7,94.7,0.0
+diab_retina_app/test/2 (31).jpeg,Moderate,Moderate,True,99.9,0.0,0.0,99.9,0.1,0.0
+diab_retina_app/test/3 (1).jpeg,Severe,Mild,False,89.3,0.0,89.3,2.4,8.3,0.0
+diab_retina_app/test/3 (21).jpeg,Severe,Severe,True,74.1,0.0,25.9,0.0,74.1,0.0
+diab_retina_app/test/3 (475).jpeg,Severe,Severe,True,96.8,2.5,0.3,0.4,96.8,0.0
+diab_retina_app/test/4 (256).jpeg,Proliferative,Proliferative,True,88.9,11.0,0.0,0.0,0.0,88.9
+diab_retina_app/test/4 (5).jpeg,Proliferative,Moderate,False,97.9,0.0,0.0,97.9,2.1,0.0

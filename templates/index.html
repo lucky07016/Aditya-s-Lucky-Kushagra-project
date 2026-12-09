@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Screening{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <p class="eyebrow"><span class="eyebrow-icon" aria-hidden="true">+</span> DIABETIC EYE HEALTH</p>
+  <h1>Understand what a retina image may show</h1>
+  <p>Explore an educational image-classification model using a retina photo. Its estimate is not a diagnosis and should never guide treatment decisions.</p>
+</section>
+
+<div class="workspace">
+  <section class="viewer-panel" aria-label="Retina image">
+    <div class="panel-heading">
+      <span class="step-number">01</span>
+      <div><h2>Add a retina image</h2><p>Choose a clear fundus photograph to explore</p></div>
+    </div>
+    <div class="lens" id="dropzone" tabindex="0" role="button"
+         aria-label="Choose a retina image. Press Enter to browse, or drop a file here.">
+      <img id="preview" alt="Selected retina photo" hidden>
+      <div class="lens-empty" id="lensEmpty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span>Drop a retina photo here<br>or click to browse</span>
+      </div>
+      <div class="scanline" id="scanline" hidden></div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+
+    <p class="file-name" id="fileName">No image selected</p>
+
+    <div class="actions">
+      <button type="button" class="btn secondary" id="browseBtn">Choose image</button>
+      <button type="button" class="btn primary" id="analyzeBtn" disabled>Analyze image</button>
+    </div>
+      <p class="hint"><strong>Accepted:</strong> JPG, PNG or similar, up to {{ max_upload_mb }} MB. Clear, well-lit retina photos work best.</p>
+  </section>
+
+  <section class="result-panel" aria-live="polite" aria-label="Result">
+      <div id="resultEmpty" class="result-empty">
+        <div class="panel-heading">
+          <span class="step-number">02</span>
+          <div><h2>Screening overview</h2><p>Model output will appear here</p></div>
+        </div>
+        <div class="result-placeholder" aria-hidden="true">
+          <svg viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="39" stroke="currentColor" stroke-width="2"/><path d="M15 48s12-20 33-20 33 20 33 20-12 20-33 20-33-20-33-20Z" stroke="currentColor" stroke-width="2"/><circle cx="48" cy="48" r="10" stroke="currentColor" stroke-width="2"/><circle cx="48" cy="48" r="3" fill="currentColor"/></svg>
+        </div>
+        <p class="result-placeholder-copy">Select an image to see an estimated stage and the model’s confidence.</p>
+        <ul class="legend">
+          {% for s in stages %}
+          <li><span class="dot s{{ forloop.counter0 }}"></span><strong>{{ s.label }}</strong> {{ s.name }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div id="resultBusy" class="result-busy" hidden>
+      <h2>Analyzing…</h2>
+      <p>The model is reading the image. The first run can take a few seconds while it loads.</p>
+    </div>
+
+    <div id="resultError" class="result-error" role="alert" hidden></div>
+
+    <article id="resultBody" hidden></article>
+  </section>
+</div>
+
+<section class="samples" aria-labelledby="samplesTitle">
+  <div class="section-heading">
+    <div><p class="eyebrow">EXPLORE THE MODEL</p><h2 id="samplesTitle">Try a sample image</h2></div>
+    <p>Optional examples bundled with this educational project</p>
+  </div>
+  <p>These photos come with the project. The file name tells the true stage, so you can see
+     whether the model agrees.</p>
+  <div class="sample-grid">
+    {% for s in samples %}
+    <button type="button" class="sample" data-name="{{ s.name }}" data-url="{{ s.url }}"
+            data-true="{{ s.true_label }}" aria-label="Sample image, true stage {{ s.true_label }}">
+      <img src="{{ s.url }}" alt="" loading="lazy">
+      <span class="sample-tag s{{ s.true_index }}">{{ s.true_label }}</span>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.PREDICT_URL = "{% url 'predict' %}";
+</script>
+<script src="{% static 'js/app.js' %}"></script>
+{% endblock %}
